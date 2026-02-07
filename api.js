@@ -1,9 +1,11 @@
 const GEMINI_API_KEY = 'AIzaSyAY7_5hVaMdRo9XO4eGXnZaPqDX4reYCcs';
 const GEMINI_MODEL = 'gemini-1.5-flash';
-const API_URL = `https://generativelanguage.googleapis.com/v1/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+// Reverting to v1beta as it is the standard for 1.5-flash in many regions, 
+// but adding a console log to track exactly what's being sent.
+const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
 
 async function geminiChat(inputText, callback) {
-    console.log("RAJAUDA_AI: Processing request...");
+    console.log(`RAJAUDA_AI: Sending request to ${GEMINI_MODEL} via v1beta...`);
     try {
         const response = await fetch(API_URL, {
             method: 'POST',
@@ -15,7 +17,7 @@ async function geminiChat(inputText, callback) {
                     parts: [{
                         text: `You are Rajauda AI, a helpful, futuristic, and premium educational assistant for Class 11 students. 
                         Your tone is encouraging, professional, and sophisticated. 
-                        Always provide clear and accurate information related to Class 11 subjects like Physics, Chemistry, Maths, Biology, and Computer Science.
+                        Always provide clear and accurate information related to Class 11 subjects (English, Nepali, Computer Science, Economics, Social Studies, Accountancy).
                         Keep responses concise but high-quality.
                         
                         Current request: ${inputText}`
@@ -26,6 +28,7 @@ async function geminiChat(inputText, callback) {
 
         if (!response.ok) {
             const errData = await response.json();
+            console.error('API_ERROR_OBJECT:', errData);
             throw new Error(errData.error?.message || "AI_GATEWAY_REJECTION");
         }
 
@@ -40,7 +43,10 @@ async function geminiChat(inputText, callback) {
         }
     } catch (error) {
         console.error('GEMINI_API_CRITICAL:', error);
-        callback(`System error: ${error.message}. Please verify your network and AI API key.`);
+        // Better error message for the user
+        let msg = error.message;
+        if (msg.includes("not found")) msg = "Model synchronization failed. This usually means the API key lacks permissions for 'gemini-1.5-flash'.";
+        callback(`System error: ${msg}. Please consult the admin.`);
     }
 }
 
