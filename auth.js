@@ -15,7 +15,9 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
-// Admin Email
 const ADMIN_EMAIL = 'gorgeouggv@gmail.com';
+
+// Helpful console log for environment debugging
+console.log("RAJAUDA_INIT: Auth system synced.");
 
 export { auth, googleProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, onAuthStateChanged, signOut, ADMIN_EMAIL };

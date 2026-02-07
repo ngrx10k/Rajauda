@@ -3,6 +3,7 @@ const GEMINI_MODEL = 'gemini-1.5-flash';
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
 
 async function geminiChat(inputText, callback) {
+    console.log("RAJAUDA_AI: Processing request...");
     try {
         const response = await fetch(API_URL, {
             method: 'POST',
@@ -23,20 +24,25 @@ async function geminiChat(inputText, callback) {
             })
         });
 
+        if (!response.ok) {
+            const errData = await response.json();
+            throw new Error(errData.error?.message || "AI_GATEWAY_REJECTION");
+        }
+
         const data = await response.json();
 
         if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts) {
             const botResponse = data.candidates[0].content.parts[0].text;
             callback(botResponse);
         } else {
-            console.error('Unexpected Gemini Response:', data);
+            console.error('INVALID_GEMINI_PAYLOAD:', data);
             callback("I apologize, I encountered a sync error in my logic core. Please try again.");
         }
     } catch (error) {
-        console.error('Gemini API Error:', error);
-        callback("System error: Unable to connect to AI server. Please check your connection.");
+        console.error('GEMINI_API_CRITICAL:', error);
+        callback(`System error: ${error.message}. Please verify your network and AI API key.`);
     }
 }
 
-// Attach to window for accessibility from main.js
+// Global hook
 window.geminiChat = geminiChat;

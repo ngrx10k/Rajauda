@@ -22,15 +22,13 @@
 
     <header class="hud-header">
         <div class="logo">RAJAUDA</div>
-        <div id="auth-header-actions">
-            <!-- Dynamic Admin Link / User Info -->
-        </div>
+        <div id="auth-header-actions"></div>
     </header>
 
     <main id="app">
         <div class="auth-container" id="auth-panel">
             <h2>INITIALIZE PROTOCOL</h2>
-            <form id="auth-form">
+            <form id="auth-form" novalidate>
                 <div class="input-group">
                     <label>NETWORK IDENTITY (EMAIL)</label>
                     <input type="email" id="email" placeholder="identity@rajauda.net" required>
@@ -55,59 +53,78 @@
     <script type="module">
         import { auth, googleProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, onAuthStateChanged } from './auth.js';
 
-        const authBtn = document.getElementById('authorize-btn');
-        const authForm = document.getElementById('auth-form');
+        // Wait for DOM to be ready
+        window.addEventListener('DOMContentLoaded', () => {
+            const authForm = document.getElementById('auth-form');
+            const authBtn = document.getElementById('authorize-btn');
+            const googleBtn = document.getElementById('google-login');
 
-        // Handle Auth State
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                console.log("User detected, redirecting...");
-                window.location.href = 'rajauda.html';
-            }
+            console.log("RAJAUDA: Landing page ready.");
+
+            // Handle Auth State
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    console.log("Session verified: Redirecting to Core...");
+                    window.location.href = 'rajauda.html';
+                }
+            });
+
+            // Handle Email/Pass Form
+            authForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const email = document.getElementById('email').value.trim();
+                const pass = document.getElementById('password').value.trim();
+
+                if (!email || !pass) {
+                    alert("PROTOCOL ERROR: Required fields empty.");
+                    return;
+                }
+
+                if (pass.length < 6) {
+                    alert("SECURITY ERROR: Access key must be at least 6 characters.");
+                    return;
+                }
+
+                authBtn.innerText = "INITIALIZING...";
+                authBtn.disabled = true;
+
+                try {
+                    // Start by checking existence via creation attempt
+                    console.log("Attempting to initialize identity...");
+                    await createUserWithEmailAndPassword(auth, email, pass);
+                } catch (err) {
+                    // Fallback to login if already exists
+                    if (err.code === 'auth/email-already-in-use') {
+                        console.log("Identity detected: Syncing credentials...");
+                        try {
+                            await signInWithEmailAndPassword(auth, email, pass);
+                        } catch (loginErr) {
+                            alert("AUTHORIZATION FAILED: " + loginErr.message);
+                        }
+                    } else {
+                        alert("CORE INITIALIZATION ERROR: " + err.message);
+                    }
+                } finally {
+                    authBtn.innerText = "AUTHORIZE ACCESS";
+                    authBtn.disabled = false;
+                }
+            });
+
+            // Handle Google Login
+            googleBtn.addEventListener('click', async () => {
+                try {
+                    await signInWithPopup(auth, googleProvider);
+                } catch (err) {
+                    alert("SOCIAL_SYNC_ERROR: " + err.message);
+                }
+            });
         });
 
-        // Unified Authorize Logic
-        authForm.onsubmit = async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const pass = document.getElementById('password').value;
-
-            authBtn.innerText = "INITIALIZING...";
-            authBtn.disabled = true;
-
-            try {
-                // Attempt to create account first (if new user)
-                await createUserWithEmailAndPassword(auth, email, pass);
-                console.log("Account created and logged in.");
-            } catch (err) {
-                // If account already exists, try to login
-                if (err.code === 'auth/email-already-in-use') {
-                    try {
-                        await signInWithEmailAndPassword(auth, email, pass);
-                        console.log("Login successful.");
-                    } catch (loginErr) {
-                        alert("Authorization Failed: " + loginErr.message);
-                        console.error(loginErr);
-                    }
-                } else {
-                    alert("Authorization Failed: " + err.message);
-                    console.error(err);
-                }
-            } finally {
-                authBtn.innerText = "AUTHORIZE ACCESS";
-                authBtn.disabled = false;
-            }
-        };
-
-        // Google Login
-        document.getElementById('google-login').onclick = async () => {
-            try {
-                await signInWithPopup(auth, googleProvider);
-            } catch (err) {
-                alert("Google Auth Error: " + err.message);
-                console.error(err);
-            }
-        };
+        // Global Error Catcher
+        window.addEventListener('unhandledrejection', (event) => {
+            console.error('PROTOCOL_REJECTION:', event.reason);
+        });
     </script>
 </body>
 

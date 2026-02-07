@@ -78,55 +78,64 @@
         </a>
     </nav>
 
-    <script type="module" src="common.js"></script>
+    <!-- Essential Scripts -->
     <script src="api.js"></script>
+    <script type="module" src="common.js"></script>
     <script type="module">
         import { auth, onAuthStateChanged } from './auth.js';
 
-        // 7s Animation Logic
-        const intro = document.getElementById('intro-animation');
-        setTimeout(() => {
-            intro.style.opacity = '0';
-            setTimeout(() => {
-                intro.style.display = 'none';
-            }, 1000);
-        }, 7000);
-
-        // Chat Logic
-        const messagesContainer = document.getElementById('chat-messages');
-        const input = document.getElementById('chat-input');
-        const sendBtn = document.getElementById('send-btn');
-
-        async function handleChat() {
-            const text = input.value.trim();
-            if (!text) return;
-
-            addMessage(text, 'user');
-            input.value = '';
-
-            const botMsg = addMessage('ANALYZING...', 'bot');
-
-            if (window.geminiChat) {
-                window.geminiChat(text, (response) => {
-                    botMsg.innerText = response;
-                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-                });
-            } else {
-                botMsg.innerText = "CONNECTION DELAYED. RETRYING...";
+        // Wait for DOM
+        window.addEventListener('DOMContentLoaded', () => {
+            // 7s Animation Sequence
+            const intro = document.getElementById('intro-animation');
+            if (intro) {
+                setTimeout(() => {
+                    intro.style.opacity = '0';
+                    setTimeout(() => {
+                        intro.style.display = 'none';
+                    }, 1000);
+                }, 7000);
             }
-        }
 
-        function addMessage(text, type) {
-            const div = document.createElement('div');
-            div.className = `message ${type}`;
-            div.innerText = text;
-            messagesContainer.appendChild(div);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            return div;
-        }
+            // Chat Interface Elements
+            const messagesContainer = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('send-btn');
 
-        sendBtn.onclick = handleChat;
-        input.onkeypress = (e) => { if (e.key === 'Enter') handleChat(); };
+            async function processChat() {
+                const text = chatInput.value.trim();
+                if (!text) return;
+
+                appendMsg(text, 'user');
+                chatInput.value = '';
+
+                const botRef = appendMsg('ANALYZING DATA...', 'bot');
+
+                if (window.geminiChat) {
+                    window.geminiChat(text, (response) => {
+                        botRef.innerText = response;
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    });
+                } else {
+                    botRef.innerText = "LINK_ERROR: AI gateway not found. Please refresh.";
+                }
+            }
+
+            function appendMsg(text, type) {
+                const div = document.createElement('div');
+                div.className = `message ${type}`;
+                div.innerText = text;
+                messagesContainer.appendChild(div);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                return div;
+            }
+
+            // Event Listeners
+            sendButton.addEventListener('click', processChat);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') processChat();
+            });
+        });
     </script>
 </body>
 
