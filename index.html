@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajauda - Class 11 HUD</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="hud-overlay"></div>
+    <div class="dynamic-bg">
+        <div class="liquid-shape shape1"></div>
+        <div class="liquid-shape shape2"></div>
+        <div class="liquid-shape shape3"></div>
+    </div>
+
+    <header class="hud-header">
+        <div class="logo">RAJAUDA</div>
+        <div id="auth-header-actions">
+            <!-- Dynamic Admin Link / User Info -->
+        </div>
+    </header>
+
+    <main id="app">
+        <div class="auth-container" id="auth-panel">
+            <h2>INITIALIZE PROTOCOL</h2>
+            <form id="auth-form">
+                <div class="input-group">
+                    <label>NETWORK IDENTITY (EMAIL)</label>
+                    <input type="email" id="email" placeholder="identity@rajauda.net" required>
+                </div>
+                <div class="input-group">
+                    <label>ACCESS KEY (PASSWORD)</label>
+                    <input type="password" id="password" placeholder="••••••••" required minlength="6">
+                </div>
+                <button type="submit" class="primary-btn" id="authorize-btn">AUTHORIZE ACCESS</button>
+            </form>
+
+            <button class="google-btn" id="google-login">
+                <i class="fab fa-google"></i> CONTINUE WITH RAJAUDA
+            </button>
+
+            <p style="margin-top: 20px; font-size: 0.7rem; opacity: 0.5; font-family: 'Orbitron'; letter-spacing: 1px;">
+                AUTO-SYNC ENABLED: CREATES CORE IF NOT DETECTED
+            </p>
+        </div>
+    </main>
+
+    <script type="module">
+        import { auth, googleProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, onAuthStateChanged } from './auth.js';
+
+        const authBtn = document.getElementById('authorize-btn');
+        const authForm = document.getElementById('auth-form');
+
+        // Handle Auth State
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log("User detected, redirecting...");
+                window.location.href = 'rajauda.html';
+            }
+        });
+
+        // Unified Authorize Logic
+        authForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            authBtn.innerText = "INITIALIZING...";
+            authBtn.disabled = true;
+
+            try {
+                // Attempt to create account first (if new user)
+                await createUserWithEmailAndPassword(auth, email, pass);
+                console.log("Account created and logged in.");
+            } catch (err) {
+                // If account already exists, try to login
+                if (err.code === 'auth/email-already-in-use') {
+                    try {
+                        await signInWithEmailAndPassword(auth, email, pass);
+                        console.log("Login successful.");
+                    } catch (loginErr) {
+                        alert("Authorization Failed: " + loginErr.message);
+                        console.error(loginErr);
+                    }
+                } else {
+                    alert("Authorization Failed: " + err.message);
+                    console.error(err);
+                }
+            } finally {
+                authBtn.innerText = "AUTHORIZE ACCESS";
+                authBtn.disabled = false;
+            }
+        };
+
+        // Google Login
+        document.getElementById('google-login').onclick = async () => {
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                alert("Google Auth Error: " + err.message);
+                console.error(err);
+            }
+        };
+    </script>
+</body>
+
+</html>

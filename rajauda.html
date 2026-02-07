@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajauda AI - Class 11</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 7s Intro Animation -->
+    <div id="intro-animation" class="intro-overlay">
+        <div class="intro-text">RAJAUDA INITIALIZE</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+        <div class="intro-credits">CORE CREATED BY RIJAN JOSHI</div>
+    </div>
+
+    <div class="hud-overlay"></div>
+    <div class="dynamic-bg">
+        <div class="liquid-shape shape1"></div>
+        <div class="liquid-shape shape2"></div>
+        <div class="liquid-shape shape3"></div>
+    </div>
+
+    <header class="hud-header">
+        <div class="logo">RAJAUDA AI</div>
+        <div id="auth-header-actions"></div>
+    </header>
+
+    <main class="chat-page">
+        <div class="chat-box">
+            <div class="chat-header">
+                <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                <div>
+                    <div style="font-family: 'Orbitron'; font-size: 0.9rem;">RAJAUDA_INTEL_SYSTEM</div>
+                    <div style="font-size: 0.6rem; color: var(--neon-cyan);">READY TO PROCESS DATA</div>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages"
+                style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px;">
+                <div class="message bot">
+                    SYSTEM ONLINE. Welcome, Class 11 Student. I am Rajauda AI.
+                    Accessing Rijan Joshi's core modules... How can I assist you today?
+                </div>
+            </div>
+
+            <div class="chat-input-area"
+                style="padding: 20px; background: rgba(0,0,0,0.2); border-top: 1px solid var(--glass-border); display: flex; gap: 10px;">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Type your query..."
+                    autocomplete="off" style="flex: 1;">
+                <button id="send-btn" class="send-btn" style="width: 50px; height: 50px;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="subjects.html" class="nav-link">
+            <i class="fas fa-book"></i>
+            <span>SUBJECTS</span>
+        </a>
+        <a href="rajauda.html" class="nav-link active">
+            <i class="fas fa-robot"></i>
+            <span>RAJAUDA</span>
+        </a>
+        <a href="user.html" class="nav-link">
+            <i class="fas fa-user"></i>
+            <span>USER</span>
+        </a>
+    </nav>
+
+    <script type="module" src="common.js"></script>
+    <script src="api.js"></script>
+    <script type="module">
+        import { auth, onAuthStateChanged } from './auth.js';
+
+        // 7s Animation Logic
+        const intro = document.getElementById('intro-animation');
+        setTimeout(() => {
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+            }, 1000);
+        }, 7000);
+
+        // Chat Logic
+        const messagesContainer = document.getElementById('chat-messages');
+        const input = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        async function handleChat() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            input.value = '';
+
+            const botMsg = addMessage('ANALYZING...', 'bot');
+
+            if (window.geminiChat) {
+                window.geminiChat(text, (response) => {
+                    botMsg.innerText = response;
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                });
+            } else {
+                botMsg.innerText = "CONNECTION DELAYED. RETRYING...";
+            }
+        }
+
+        function addMessage(text, type) {
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+            div.innerText = text;
+            messagesContainer.appendChild(div);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            return div;
+        }
+
+        sendBtn.onclick = handleChat;
+        input.onkeypress = (e) => { if (e.key === 'Enter') handleChat(); };
+    </script>
+</body>
+
+</html>
