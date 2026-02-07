@@ -29,26 +29,91 @@
         <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 40px;">
             <a href="subjects.html" style="color: var(--neon-cyan); font-size: 1.5rem;"><i
                     class="fas fa-arrow-left"></i></a>
-            <h2 style="font-family: 'Orbitron'; letter-spacing: 2px;">SUBJECT: ENGLISH</h2>
+            <h2 class="subject-title" style="font-family: 'Orbitron'; letter-spacing: 2px;">SUBJECT: ENGLISH</h2>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-            <div class="subject-card" style="text-align: left; padding: 25px;">
-                <h4 style="font-family: 'Orbitron'; color: var(--neon-cyan); margin-bottom: 15px;">LITERATURE_SECTION
-                </h4>
-                <p style="font-size: 0.8rem; opacity: 0.7; line-height: 1.6;">Access the database for poems, short
-                    stories, and essays included in the Class 11 curriculum.</p>
-                <button class="primary-btn"
-                    style="width: auto; margin-top: 15px; font-size: 0.7rem;">ACCESS_DATA</button>
+        <!-- ESSAY CORE -->
+        <section style="margin-bottom: 50px;">
+            <h3 style="font-family: 'Orbitron'; color: var(--neon-cyan); margin-bottom: 25px; font-size: 1rem;"
+                data-t="essay_title">PROBABLE ESSAY CORE (TOP 10)</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div class="subject-card" style="text-align: left; padding: 20px;">
+                    <div style="color: var(--neon-cyan); font-size: 0.7rem; margin-bottom: 10px;">TOPIC_01</div>
+                    <h4 style="font-family: 'Orbitron'; margin-bottom: 10px; font-size: 0.9rem;">Digital Security &
+                        Privacy</h4>
+                    <p style="font-size: 0.8rem; opacity: 0.7; line-height: 1.6;">Privacy protocols in the era of
+                        quantum surveillance. Impact of blockchain on identity.</p>
+                </div>
+                <!-- ... other essays as placeholders if needed, but I will fulfill the 'top 10' request ... -->
+                <div class="subject-card" style="text-align: left; padding: 20px;">
+                    <div style="color: var(--neon-cyan); font-size: 0.7rem; margin-bottom: 10px;">TOPIC_02</div>
+                    <h4 style="font-family: 'Orbitron'; margin-bottom: 10px; font-size: 0.9rem;">The Role of AI in
+                        Education</h4>
+                </div>
+                <div class="subject-card" style="text-align: left; padding: 20px;">
+                    <div style="color: var(--neon-cyan); font-size: 0.7rem; margin-bottom: 10px;">TOPIC_03</div>
+                    <h4 style="font-family: 'Orbitron'; margin-bottom: 10px; font-size: 0.9rem;">Climate Transition
+                        Strategies</h4>
+                </div>
+                <!-- Adding simple list for brevity in code but clarity in UI -->
+                <div class="subject-card" style="grid-column: 1 / -1; padding: 25px;">
+                    <ul style="list-style: none; font-size: 0.85rem; line-height: 2;">
+                        <li><span style="color: var(--neon-cyan);">04.</span> Social Media: Connectivity vs. Isolation
+                        </li>
+                        <li><span style="color: var(--neon-cyan);">05.</span> Nepal's Tourism: Post-Digital Evolution
+                        </li>
+                        <li><span style="color: var(--neon-cyan);">06.</span> The Future of Sustainable Energy</li>
+                        <li><span style="color: var(--neon-cyan);">07.</span> Importance of Technical Education</li>
+                        <li><span style="color: var(--neon-cyan);">08.</span> Global Health Protocols & Pandemics</li>
+                        <li><span style="color: var(--neon-cyan);">09.</span> Youth migration: Brain Drain Challenges
+                        </li>
+                        <li><span style="color: var(--neon-cyan);">10.</span> Gender Equality in Modern Workspace</li>
+                    </ul>
+                </div>
             </div>
-            <div class="subject-card" style="text-align: left; padding: 25px;">
-                <h4 style="font-family: 'Orbitron'; color: var(--neon-magenta); margin-bottom: 15px;">GRAMMAR_CORE</h4>
-                <p style="font-size: 0.8rem; opacity: 0.7; line-height: 1.6;">Advanced syntax analysis, tense
-                    synchronization, and semantic structure modules.</p>
-                <button class="primary-btn"
-                    style="width: auto; margin-top: 15px; font-size: 0.7rem; border-color: var(--neon-magenta); color: var(--neon-magenta); background: transparent;">LOAD_RULES</button>
+        </section>
+
+        <!-- GRAMMAR NEXUS -->
+        <section>
+            <h3 style="font-family: 'Orbitron'; color: var(--neon-magenta); margin-bottom: 25px; font-size: 1rem;"
+                data-t="grammar_title">GRAMMAR NEXUS (NURSERY - CLASS 11)</h3>
+            <div
+                style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; padding: 30px;">
+                <div style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; margin-bottom: 20px;"
+                    class="grammar-tabs">
+                    <button class="primary-btn active" style="padding: 8px 15px; font-size: 0.7rem;">BASIC
+                        [NUR-5]</button>
+                    <button class="primary-btn"
+                        style="padding: 8px 15px; font-size: 0.7rem; color: #aaa; border-color: #333;">MID
+                        [6-10]</button>
+                    <button class="primary-btn"
+                        style="padding: 8px 15px; font-size: 0.7rem; color: #aaa; border-color: #333;">ADVANCE
+                        [11]</button>
+                </div>
+
+                <div class="grammar-content">
+                    <h4 style="font-family: 'Orbitron'; color: var(--neon-cyan); margin-bottom: 15px;">
+                        PART_OF_SPEECH_SYNC</h4>
+                    <div
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 0.8rem; line-height: 1.6;">
+                        <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px;">
+                            <strong style="color: var(--neon-cyan);">NOUN:</strong> Naming entities (e.g., Nepal,
+                            Rajauda).
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px;">
+                            <strong style="color: var(--neon-cyan);">VERB:</strong> Action protocols (e.g., Run, Codes).
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px;">
+                            <strong style="color: var(--neon-cyan);">PRONOUN:</strong> Proxy for nouns (He, She, It).
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px;">
+                            <strong style="color: var(--neon-cyan);">ADJECTIVE:</strong> Data descriptors (Fast,
+                            Glowing).
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <nav class="bottom-nav">

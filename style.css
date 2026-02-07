@@ -207,6 +207,25 @@ body {
     box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
 }
 
+.glass-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-family: 'Orbitron';
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+    letter-spacing: 1px;
+    padding: 8px 15px;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
 .primary-btn {
     width: 100%;
     padding: 14px;
@@ -359,6 +378,62 @@ body {
     box-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
 }
 
+.message {
+    max-width: 80%;
+    padding: 12px 18px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.message.bot {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border-left: 3px solid var(--neon-cyan);
+}
+
+.message.user {
+    align-self: flex-end;
+    background: rgba(0, 243, 255, 0.1);
+    color: #fff;
+    border-right: 3px solid var(--neon-magenta);
+}
+
+.chat-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: 0.3s;
+}
+
+.chat-input:focus {
+    border-color: var(--neon-cyan);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.send-btn {
+    background: var(--neon-cyan);
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
+}
+
 /* Navigation */
 .bottom-nav {
     position: fixed;
@@ -454,5 +529,15 @@ body {
 
     .subject-card i {
         font-size: 2rem;
+    }
+
+    .chat-box {
+        height: calc(100vh - 180px);
+        margin-bottom: 20px;
+    }
+
+    .message {
+        max-width: 90%;
+        font-size: 0.8rem;
     }
 }

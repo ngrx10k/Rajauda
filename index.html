@@ -27,7 +27,7 @@
 
     <main id="app">
         <div class="auth-container" id="auth-panel">
-            <h2>INITIALIZE PROTOCOL</h2>
+            <h2 data-t="initialize">INITIALIZE PROTOCOL</h2>
             <form id="auth-form" novalidate>
                 <div class="input-group">
                     <label>NETWORK IDENTITY (EMAIL)</label>
@@ -37,11 +37,12 @@
                     <label>ACCESS KEY (PASSWORD)</label>
                     <input type="password" id="password" placeholder="••••••••" required minlength="6">
                 </div>
-                <button type="submit" class="primary-btn" id="authorize-btn">AUTHORIZE ACCESS</button>
+                <button type="submit" class="primary-btn" id="authorize-btn" data-t="authorize">AUTHORIZE
+                    ACCESS</button>
             </form>
 
             <button class="google-btn" id="google-login">
-                <i class="fab fa-google"></i> CONTINUE WITH RAJAUDA
+                <i class="fab fa-google"></i> <span data-t="google_btn">CONTINUE WITH RAJAUDA</span>
             </button>
 
             <p style="margin-top: 20px; font-size: 0.7rem; opacity: 0.5; font-family: 'Orbitron'; letter-spacing: 1px;">
